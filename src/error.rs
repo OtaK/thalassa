@@ -77,6 +77,14 @@ pub enum TlsplReadError {
         "Map semantics violation: A duplicate key has been detected, and deserializing such a key would result in inconsistencies"
     )]
     DuplicateMapKey,
+    #[error(
+        "Set canonical-order violation: elements must be encoded in strictly ascending order; this non-canonical encoding cannot roundtrip bytewise"
+    )]
+    UnsortedSetValue,
+    #[error(
+        "Map canonical-order violation: keys must be encoded in strictly ascending order; this non-canonical encoding cannot roundtrip bytewise"
+    )]
+    UnsortedMapKey,
     #[error("Illegal `bool` value; must be 0 or 1")]
     IllegalBool,
     #[error("The `optional<T>` is prefixed by a value different from 0 or 1")]
